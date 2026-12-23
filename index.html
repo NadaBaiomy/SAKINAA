@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="apple-touch-icon" href="icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>سَكينة | SAKINA</title>
+<style>
+:root{--bg:#f7f3e8;--card:#fffdf7;--ink:#2f4236;--mute:#6d7c70;--sage:#8fa98f;--deep:#4f6b55;--gold:#c2a25b;--on:#fff;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#1d2620;--card:#28332b;--ink:#eef0e4;--mute:#a9b6a9;--sage:#7f9a80;--deep:#a9c4a6;--gold:#d4b56e;--on:#1d2620;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Naskh Arabic","Geeza Pro","Segoe UI",sans-serif;line-height:1.7}
+main{max-width:460px;margin:auto;padding:calc(16px + env(safe-area-inset-top)) 16px 96px}
+header{display:flex;justify-content:space-between;align-items:center}
+h1{margin:0;font-size:1.7rem;color:var(--deep)}h2{font-size:1.1rem;margin:20px 0 8px}
+button{font:inherit;color:inherit;border:0;background:var(--card);border-radius:14px;padding:8px 14px;cursor:pointer}
+button:focus-visible{outline:3px solid var(--gold)}
+.main{background:var(--deep);color:var(--on);width:100%;padding:14px;border-radius:40px;margin-top:14px}
+.card{background:var(--card);border-radius:22px;padding:16px;margin:10px 0}
+.arch{border-radius:160px 160px 22px 22px;border:2px solid var(--gold);text-align:center;padding-top:28px}
+.dh{font-size:1.35rem;text-align:center;line-height:2.1}
+small{color:var(--mute);display:block}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.on{background:var(--sage);color:var(--on)}
+.row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:8px}
+#ring{width:240px;height:240px;border-radius:50%;margin:18px auto;display:block;padding:12px;background:conic-gradient(var(--gold) var(--p),var(--card) 0)}
+#ring span{display:grid;place-content:center;height:100%;border-radius:50%;background:var(--bg);font-size:4rem}
+.garden{display:grid;grid-template-columns:repeat(6,1fr);font-size:1.8rem;text-align:center;border-bottom:8px solid var(--sage);min-height:60px;align-items:end}
+.bars{display:flex;align-items:flex-end;gap:8px;height:110px;text-align:center}
+.bars div{flex:1}.bars i{display:block;background:var(--sage);border-radius:8px 8px 0 0}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:center;background:var(--card);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+nav button{flex:1;max-width:92px;font-size:.8rem;padding:4px}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<nav id="nav"></nav>
+<script>
+// [ar, en meaning, count, source_ar, source_en, virtue_ar, virtue_en]
+const D={
+kursi:['اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَنْ ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ','Ayat al-Kursi: God, the Ever-Living, the Sustainer of all.',1,'البقرة 255','Quran 2:255','أعظم آية في القرآن (مسلم)','The greatest verse in the Quran (Muslim)'],
+sayyid:['اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَٰهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ بِذَنْبِي فَاغْفِرْ لِي، فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ','The master supplication for forgiveness.',1,'البخاري','Bukhari','سيد الاستغفار','The best way to seek forgiveness'],
+asbah:['أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ','We enter the morning and all dominion is God’s.',1,'مسلم','Muslim','من أذكار الصباح','A morning remembrance'],
+amsa:['أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ','We enter the evening and all dominion is God’s.',1,'مسلم','Muslim','من أذكار المساء','An evening remembrance'],
+bihamd:['سُبْحَانَ اللَّهِ وَبِحَمْدِهِ','Glory and praise be to God.',100,'البخاري ومسلم','Bukhari & Muslim','من قالها مئة مرة في يوم حُطت خطاياه','Said 100 times a day, sins are wiped away'],
+kalimat:['أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ','I seek refuge in God’s perfect words from the evil of what He created.',3,'مسلم والترمذي','Muslim & Tirmidhi','حفظ من الأذى','Protection from harm'],
+bism:['بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ','In the name of God, with whose name nothing can harm.',3,'أبو داود والترمذي','Abu Dawud & Tirmidhi','لم يضره شيء','Nothing will harm the one who says it'],
+sleep:['بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا','In Your name, O God, I die and I live.',1,'البخاري','Bukhari','سنة قبل النوم','Sunnah before sleep'],
+qini:['اللَّهُمَّ قِنِي عَذَابَكَ يَوْمَ تَبْعَثُ عِبَادَكَ','O God, protect me from Your punishment on the Day of Resurrection.',3,'أبو داود','Abu Dawud','من أذكار النوم','A bedtime remembrance'],
+sub:['سُبْحَانَ اللَّهِ','Glory be to God.',33,'البخاري ومسلم','Bukhari & Muslim','من التسبيح قبل النوم وبعد الصلاة','Said before sleep and after prayer'],
+ham:['الْحَمْدُ لِلَّهِ','All praise is due to God.',33,'البخاري ومسلم','Bukhari & Muslim','تملأ الميزان (مسلم)','It fills the scale (Muslim)'],
+akb:['اللَّهُ أَكْبَرُ','God is the Greatest.',34,'البخاري ومسلم','Bukhari & Muslim','من تسبيح النوم','Part of the bedtime tasbih'],
+wake:['الْحَمْدُ لِلَّهِ الَّذِي أَحْيَانَا بَعْدَ مَا أَمَاتَنَا وَإِلَيْهِ النُّشُورُ','Praise be to God who gave us life after death (sleep), and to Him is the return.',1,'البخاري','Bukhari','شكر على يوم جديد','Gratitude for a new day'],
+istighfar:['أَسْتَغْفِرُ اللَّهَ','I seek God’s forgiveness.',3,'مسلم','Muslim','بعد التسليم','After the prayer'],
+salam:['اللَّهُمَّ أَنْتَ السَّلَامُ وَمِنْكَ السَّلَامُ، تَبَارَكْتَ يَا ذَا الْجَلَالِ وَالْإِكْرَامِ','O God, You are Peace and from You is peace.',1,'مسلم','Muslim','بعد الصلاة','After the prayer'],
+aini:['اللَّهُمَّ أَعِنِّي عَلَى ذِكْرِكَ وَشُكْرِكَ وَحُسْنِ عِبَادَتِكَ','O God, help me remember You, thank You and worship You well.',1,'أبو داود','Abu Dawud','وصية النبي ﷺ لمعاذ','The Prophet’s ﷺ advice to Mu‘adh'],
+atina:['رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ','Our Lord, give us good in this world and the next.',1,'البقرة 201','Quran 2:201','دعاء جامع','A comprehensive prayer'],
+sadr:['رَبِّ اشْرَحْ لِي صَدْرِي ۝ وَيَسِّرْ لِي أَمْرِي','My Lord, expand my chest and ease my task.',1,'طه 25-26','Quran 20:25-26','دعاء موسى عليه السلام','The prayer of Moses'],
+qulub:['يَا مُقَلِّبَ الْقُلُوبِ ثَبِّتْ قَلْبِي عَلَى دِينِكَ','O Turner of hearts, keep my heart firm on Your religion.',1,'الترمذي','Tirmidhi','من أكثر دعاء النبي ﷺ','Among the Prophet’s ﷺ most frequent prayers'],
+ikhlas:['قُلْ هُوَ اللَّهُ أَحَدٌ ۝ اللَّهُ الصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝ وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ','Surah Al-Ikhlas',3,'سورة الإخلاص','Quran 112','تكفي من كل شيء (أبو داود والترمذي)','Suffices against everything (Abu Dawud, Tirmidhi)'],
+falaq:['قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ ۝ مِنْ شَرِّ مَا خَلَقَ ۝ وَمِنْ شَرِّ غَاسِقٍ إِذَا وَقَبَ ۝ وَمِنْ شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ ۝ وَمِنْ شَرِّ حَاسِدٍ إِذَا حَسَدَ','Surah Al-Falaq',3,'سورة الفلق','Quran 113','من المعوذتين','One of the two protecting surahs'],
+nas:['قُلْ أَعُوذُ بِرَبِّ النَّاسِ ۝ مَلِكِ النَّاسِ ۝ إِلَٰهِ النَّاسِ ۝ مِنْ شَرِّ الْوَسْوَاسِ الْخَنَّاسِ ۝ الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ ۝ مِنَ الْجِنَّةِ وَالنَّاسِ','Surah An-Nas',3,'سورة الناس','Quran 114','من المعوذتين','One of the two protecting surahs'],
+radit:['رَضِيتُ بِاللَّهِ رَبًّا، وَبِالْإِسْلَامِ دِينًا، وَبِمُحَمَّدٍ ﷺ نَبِيًّا','I am content with God as Lord, Islam as religion and Muhammad ﷺ as Prophet.',3,'أبو داود والترمذي','Abu Dawud & Tirmidhi','تجديد الرضا','Renewing contentment'],
+hayy:['يَا حَيُّ يَا قَيُّومُ بِرَحْمَتِكَ أَسْتَغِيثُ، أَصْلِحْ لِي شَأْنِي كُلَّهُ، وَلَا تَكِلْنِي إِلَى نَفْسِي طَرْفَةَ عَيْنٍ','O Ever-Living, by Your mercy I seek help; set right all my affairs.',1,'النسائي في الكبرى والحاكم','Nasa’i & Hakim','تفويض الأمر لله','Entrusting your affairs to God'],
+tahlil:['لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ','There is no god but God alone; His is the dominion and the praise.',1,'مسلم','Muslim','تمام المئة بعد الصلاة','Completes the hundred after prayer'],
+akb33:['اللَّهُ أَكْبَرُ','God is the Greatest.',33,'مسلم','Muslim','من تسبيح ما بعد الصلاة','Part of the tasbih after prayer'],
+afani:['الْحَمْدُ لِلَّهِ الَّذِي عَافَانِي فِي جَسَدِي، وَرَدَّ عَلَيَّ رُوحِي، وَأَذِنَ لِي بِذِكْرِهِ','Praise be to God who kept my body well, returned my soul and allowed me to remember Him.',1,'الترمذي','Tirmidhi','من أذكار الاستيقاظ','A waking remembrance'],
+tuzigh:['رَبَّنَا لَا تُزِغْ قُلُوبَنَا بَعْدَ إِذْ هَدَيْتَنَا وَهَبْ لَنَا مِنْ لَدُنْكَ رَحْمَةً ۚ إِنَّكَ أَنْتَ الْوَهَّابُ','Our Lord, let not our hearts deviate after You have guided us.',1,'آل عمران 8','Quran 3:8','دعاء بالثبات','A prayer for steadfastness'],
+ilm:['رَبِّ زِدْنِي عِلْمًا','My Lord, increase me in knowledge.',1,'طه 114','Quran 20:114','دعاء بالعلم','A prayer for knowledge']};
+const C=[['☀️','أذكار الصباح','Morning','kursi ikhlas falaq nas asbah sayyid radit hayy bihamd'],['🌙','أذكار المساء','Evening','kursi ikhlas falaq nas amsa sayyid radit hayy kalimat bism'],['😴','أذكار النوم','Sleep','kursi ikhlas falaq nas sleep qini sub ham akb'],['🌅','الاستيقاظ','Waking up','wake afani'],['🕌','بعد الصلاة','After prayer','istighfar salam sub ham akb33 tahlil kursi aini'],['🤲','أدعية','Duas','atina sadr qulub tuzigh ilm']];
+
+let S={lang:'ar',vib:true,fav:[],days:{},n:0,goal:33,ph:0,box:''};
+try{Object.assign(S,JSON.parse(localStorage.getItem('sakina')))}catch(e){}
+let tab=0,cat=null,pick=null,left={};
+const app=document.getElementById('app'),nav=document.getElementById('nav');
+const L=(a,e)=>S.lang=='ar'?a:e;
+const key=(b=0)=>{const d=new Date();d.setDate(d.getDate()-b);return d.toLocaleDateString('en-CA')};
+const day=()=>S.days[key()]??={c:0,per:{},f:[],done:{}};
+const save=()=>{try{localStorage.setItem('sakina',JSON.stringify(S))}catch(e){}};
+const buzz=()=>S.vib&&navigator.vibrate&&navigator.vibrate(25);
+const count=id=>{const d=day();d.c++;d.per[id]=(d.per[id]||0)+1;buzz()};
+const plant=id=>{const d=day();if(!d.done[id]){d.done[id]=1;d.f.push(['🌸','🌷','🌼','🌺','🪻','🌹'][d.f.length%6])}};
+const flowers=n=>{let a=[];for(let i=n-1;i>=0;i--)a.push(...(S.days[key(i)]?.f||[]));return `<div class="garden">${a.map(f=>`<span>${f}</span>`).join('')}</div>${a.length?'':`<small>${L('أكملي وِردًا لتزرعي أول وردة 🌱','Finish a set to plant your first flower 🌱')}</small>`}`};
+const b=(act,text,cls='')=>`<button class="${cls}" data-a="${act}">${text}</button>`;
+const card=(id,extra='')=>{const x=D[id];return `<div class="card"><div class="dh" dir="rtl" lang="ar">${x[0]}</div>${S.lang=='en'?`<p dir="ltr">${x[1]}</p>`:''}<small>✨ ${L(x[5],x[6])}<br>📖 ${L(x[3],x[4])} — ${L('التكرار','Repeat')}: ${x[2]}</small><div class="row">${b('fav:'+id,S.fav.includes(id)?'🤍 '+L('محفوظ','Saved'):'♡ '+L('حفظ','Save'))}${extra}</div></div>`};
+const ids=Object.keys(D);
+
+function view(){
+ const d=day(),name=c=>L(c[1],c[2]);
+ if(tab==0){const today=ids[Math.floor(Date.parse(key())/864e5)%ids.length];
+  return `<div class="card arch">🌙 ✦<h2>${L('أهلًا بكِ في مساحتك الهادئة','Welcome to your calm space')}</h2>${flowers(1)}</div>
+  ${b('rand',L('🤍 اهدئي قلبك','🤍 Calm your heart'),'main')}${pick?card(pick):''}
+  ${b('box',L('🎁 صندوق اليوم','🎁 Today’s surprise'),'main')}${S.box==key()?card(ids[(Math.floor(Date.parse(key())/864e5)*7+3)%ids.length]):''}
+  <div class="card"><h2>${L('🔔 تذكير يومي','🔔 Daily reminder')}</h2><div class="row"><label>☀️ <input type="time" id="am" value="07:00"></label><label>🌙 <input type="time" id="pm" value="17:00"></label>${b('ics',L('أضيفي للتقويم','Add to calendar'),'on')}</div></div>
+  <h2>${L('ذكر اليوم','Dhikr of the day')}</h2>${card(today)}
+  <div class="grid">${C.map((c,i)=>b('cat:'+i,c[0]+' '+name(c))).join('')}</div>`}
+ if(tab==1){if(cat===null)return `<h2>${L('يومك مع الأذكار','Your day in adhkar')}</h2>${C.map((c,i)=>`<div class="card">${b('cat:'+i,c[0]+' '+name(c)+(d.done['c'+i]?' 🌸':''))}</div>`).join('')}`;
+  return `<h2>${name(C[cat])}</h2>${C[cat][3].split(' ').map(id=>{const r=left[cat+id]??D[id][2];return card(id,b('tap:'+id,r?L('اضغطي، باقي ','Tap, left ')+r:'✓ '+L('تم','Done'),'on'))}).join('')}`}
+ if(tab==2){const ph=['sub','ham','akb','bihamd','istighfar'];
+  return `<div class="row">${ph.map((p,i)=>b('ph:'+i,D[p][0],S.ph==i?'on':'')).join('')}</div>
+  <button id="ring" data-a="bead" style="--p:${S.n/S.goal*100}%"><span>${S.n}</span></button>
+  <div class="row">${[33,100,1000].map(g=>b('goal:'+g,L('الهدف ','Goal ')+g,S.goal==g?'on':'')).join('')}</div>
+  <div class="row">${b('reset',L('تصفير','Reset'))}${b('vib',L('الاهتزاز: ','Vibration: ')+(S.vib?L('مفعّل','on'):L('متوقف','off')))}</div>`}
+ if(tab==3)return `<h2>${L('حديقتك الإيمانية','Your faith garden')}</h2><div class="card">${L('هذا الأسبوع','This week')}${flowers(7)}</div><div class="card">${L('آخر ٣٠ يومًا','Last 30 days')}${flowers(30)}</div>`;
+ let streak=0,i=S.days[key()]?.c?0:1;while(S.days[key(i)]?.c){streak++;i++}
+ const tot={};Object.values(S.days).forEach(x=>Object.entries(x.per).forEach(([k,v])=>tot[k]=(tot[k]||0)+v));
+ const top=Object.keys(tot).sort((a,z)=>tot[z]-tot[a])[0];
+ const w=[6,5,4,3,2,1,0].map(i=>[S.days[key(i)]?.c||0,new Date(Date.now()-i*864e5).toLocaleDateString(S.lang,{weekday:'narrow'})]),m=Math.max(1,...w.map(x=>x[0]));
+ return `<h2>${L('رحلتي مع الذكر','My journey')}</h2><div class="grid"><div class="card">${d.c}<small>${L('ذكر اليوم','Today')}</small></div><div class="card">${streak}<small>${L('أيام متتالية','Day streak')}</small></div></div>
+ <div class="card"><small>${L('الأكثر تكرارًا','Most repeated')}</small>${top?D[top][0]:'—'}</div>
+ <div class="card bars">${w.map(x=>`<div>${x[0]}<i style="height:${x[0]/m*60}px"></i>${x[1]}</div>`).join('')}</div>
+ <h2>${L('المفضلة','Favorites')}</h2>${S.fav.map(id=>card(id)).join('')||`<small>${L('اضغطي «حفظ» على أي ذكر ليظهر هنا','Tap Save on any dhikr to see it here')}</small>`}`}
+
+function render(){
+ document.documentElement.lang=S.lang;document.documentElement.dir=L('rtl','ltr');
+ app.innerHTML=`<header><h1>${L('سَكينة','SAKINA')}</h1>${b('lang',L('English','عربي'))}</header>`+view();
+ nav.innerHTML=[['🏠','الرئيسية','Home'],['📖','الأذكار','Adhkar'],['📿','السبحة','Tasbih'],['🌸','حديقتي','Garden'],['📊','إنجازاتي','Progress']].map((t,i)=>b('tab:'+i,t[0]+'<br>'+L(t[1],t[2]),tab==i?'on':'')).join('');
+}
+document.addEventListener('click',e=>{
+ const el=e.target.closest('[data-a]');if(!el)return;
+ const [a,v]=el.dataset.a.split(':');
+ if(a=='ics'){ics();return}
+ if(a=='tab'){tab=+v;cat=null;scrollTo(0,0)}
+ if(a=='cat'){tab=1;cat=+v;scrollTo(0,0)}
+ if(a=='lang')S.lang=L('en','ar');
+ if(a=='rand'){let n;do n=ids[Math.random()*ids.length|0];while(n==pick);pick=n}
+ if(a=='box')S.box=key();
+ if(a=='fav')S.fav=S.fav.includes(v)?S.fav.filter(x=>x!=v):[...S.fav,v];
+ if(a=='tap'){const k=cat+v,r=left[k]??=D[v][2];if(r){left[k]=r-1;count(v)}
+  if(C[cat][3].split(' ').every(id=>left[cat+id]===0))plant('c'+cat)}
+ if(a=='bead'){if(S.n>=S.goal)S.n=0;S.n++;count(['sub','ham','akb','bihamd','istighfar'][S.ph]);if(S.n==S.goal){plant('t'+S.goal);buzz()}}
+ if(a=='ph'){S.ph=+v;S.n=0}
+ if(a=='goal'){S.goal=+v;S.n=0}
+ if(a=='reset')S.n=0;
+ if(a=='vib')S.vib=!S.vib;
+ save();render();
+});
+function ics(){
+ const ev=(id,name)=>{const t=document.getElementById(id).value.replace(':','');return t?['BEGIN:VEVENT','UID:sakina-'+id+'@local','DTSTAMP:20260101T000000Z','DTSTART:'+key().replace(/-/g,'')+'T'+t+'00','DURATION:PT10M','RRULE:FREQ=DAILY','SUMMARY:'+name,'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+name,'TRIGGER:PT0M','END:VALARM','END:VEVENT']:[]};
+ const txt=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Sakina//AR',...ev('am',L('أذكار الصباح','Morning adhkar')),...ev('pm',L('أذكار المساء','Evening adhkar')),'END:VCALENDAR'].join('\r\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/calendar'}));a.download='sakina.ics';a.click();
+}
+// remaining counts restart each day
+let today=key();document.addEventListener('visibilitychange',()=>{if(key()!=today){today=key();left={};pick=null;render()}});
+render();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+</script>
+</body>
+</html>
