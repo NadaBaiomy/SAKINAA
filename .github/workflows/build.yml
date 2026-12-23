@@ -48,9 +48,47 @@ jobs:
               f.write('\nsubprojects {\n  tasks.configureEach { if (name.startsWith("lintVital")) enabled = false }\n}\n')
           PY
           python3 ../setup.py
+      - name: Icon and signing
+        working-directory: app
+        env:
+          KEY: ${{ secrets.KEYSTORE_BASE64 }}
+        run: |
+          test -n "$KEY" || { echo "Missing secret KEYSTORE_BASE64"; exit 1; }
+          echo "$KEY" | base64 -d > android/app/sakina.p12
+          pip install pillow
+          cat > ../icon.py <<'PY'
+          import math
+          from PIL import Image, ImageDraw
+          bg, gold = '#4f6b55', '#d9bd77'
+          im = Image.new('RGB', (512, 512), bg)
+          d = ImageDraw.Draw(im)
+          d.ellipse((96, 106, 396, 406), fill=gold)
+          d.ellipse((176, 76, 436, 336), fill=bg)
+          d.polygon([(340 + r * math.sin(i * math.pi / 5), 190 - r * math.cos(i * math.pi / 5))
+                     for i, r in enumerate([52, 22] * 5)], fill=gold)
+          for n, size in [('m', 48), ('h', 72), ('xh', 96), ('xxh', 144), ('xxxh', 192)]:
+              im.resize((size, size), Image.LANCZOS).save(f'android/app/src/main/res/mipmap-{n}dpi/ic_launcher.png')
+          PY
+          python3 ../icon.py
+          cat >> android/app/build.gradle.kts <<'KTS'
+          android {
+            signingConfigs {
+              create("sakina") {
+                storeFile = file("sakina.p12")
+                storeType = "pkcs12"
+                storePassword = System.getenv("KEYSTORE_PASSWORD")
+                keyAlias = "sakina"
+                keyPassword = System.getenv("KEYSTORE_PASSWORD")
+              }
+            }
+            buildTypes { getByName("release") { signingConfig = signingConfigs.getByName("sakina") } }
+          }
+          KTS
       - name: Build
         working-directory: app
-        run: flutter build apk --release
+        env:
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+        run: flutter build apk --release --build-number=${{ github.run_number }}
       - uses: actions/upload-artifact@v4
         with:
           name: sakina-apk
