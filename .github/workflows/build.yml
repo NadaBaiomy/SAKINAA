@@ -41,7 +41,7 @@ jobs:
                f'<receiver android:exported="false" android:name="{pkg}ScheduledNotificationBootReceiver">'
                f'<intent-filter>{actions}</intent-filter></receiver>\n</application>')
           with open('android/app/build.gradle.kts', 'a') as f:
-              f.write('\nandroid {\n  compileOptions { isCoreLibraryDesugaringEnabled = true }\n'
+              f.write('\nandroid {\n  compileSdk = 37\n  compileOptions { isCoreLibraryDesugaringEnabled = true }\n'
                       '  defaultConfig { minSdk = 24 }\n}\n'
                       'dependencies { coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.5") }\n')
           PY
